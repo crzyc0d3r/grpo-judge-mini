@@ -1,8 +1,8 @@
-# grpo-judge-mini
+# GRPO with a relative ranking judge
 
-A numpy-only, CPU-friendly demo of **GRPO (Group Relative Policy Optimization)
-driven by a relative judge** — the training recipe where you never write a reward
-function, you just rank attempts.
+Use a relative ranking judge to train a small policy with **Group
+Relative Policy Optimization (GRPO)**. The CPU example uses NumPy to
+turn rankings within a group into learning signals.
 
 ## What it does and why
 
@@ -40,13 +40,7 @@ can run anywhere.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    P[Bigram policy] -- G attempts per step --> J[Relative judge<br/>ranks within group]
-    J -- rank rewards in 0..1 --> A[Group-relative advantages<br/>z-score, no critic]
-    A --> U[Policy-gradient update]
-    U --> P
-```
+![GRPO with a relative ranking judge · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 

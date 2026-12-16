@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="441" height="555" viewBox="0 0 441 555" role="img" aria-labelledby="title description">
+  <title id="title">GRPO with a relative ranking judge · Architecture and data flow</title>
+  <desc id="description">Bigram policy → Relative judge ranks within group (G attempts per step). Relative judge ranks within group → Group-relative advantages z-score, no critic (rank rewards in 0..1). Group-relative advantages z-score, no critic → Policy-gradient update. Policy-gradient update → Bigram policy.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+  </defs>
+  <rect x="1" y="1" width="439" height="553" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M166.13,68.16 C157.95,74.57 150.75,82.13 145.5,91 137.25,104.94 135.68,122.05 136.97,138.05" class="edge-bg"/><path d="M166.13,68.16 C157.95,74.57 150.75,82.13 145.5,91 137.25,104.94 135.68,122.05 136.97,138.05" class="edge"/><polygon class="arrow" points="140.49,137.14 138.24,147.82 133.34,138.07"/></g>
+    <g class="gray"><path d="M150.15,228.23 C150.49,246.54 150.96,268.93 151.5,289 151.57,291.73 151.65,294.54 151.74,297.37" class="edge-bg"/><path d="M150.15,228.23 C150.49,246.54 150.96,268.93 151.5,289 151.57,291.73 151.65,294.54 151.74,297.37" class="edge"/><polygon class="arrow" points="155.34,297.22 152.06,307.62 148.13,297.44"/></g>
+    <g class="gray"><path d="M184.78,388.34 C194.2,399.59 204.64,412.05 214.4,423.71" class="edge-bg"/><path d="M184.78,388.34 C194.2,399.59 204.64,412.05 214.4,423.71" class="edge"/><polygon class="arrow" points="217.12,421.35 220.97,431.56 211.6,425.98"/></g>
+    <g class="gray"><path d="M288.25,434.6 C300.55,421.33 313.02,405.15 320.5,388 338.2,347.42 329.05,333.2 331.5,289 336.37,201.13 373.03,168.59 331.5,91 329.04,86.4 326.02,82.11 322.6,78.13" class="edge-bg"/><path d="M288.25,434.6 C300.55,421.33 313.02,405.15 320.5,388 338.2,347.42 329.05,333.2 331.5,289 336.37,201.13 373.03,168.59 331.5,91 329.04,86.4 326.02,82.11 322.6,78.13" class="edge"/><polygon class="arrow" points="320.26,80.89 315.51,71.06 325.35,75.78"/></g>
+    <g class="violet"><rect class="node" x="149.5" y="0" width="196" height="68" rx="14"/><circle class="well" cx="180.5" cy="34" r="20"/><use xlink:href="#i-shield" transform="translate(167.3,20.8) scale(.55)"/><text x="268.5" y="40" class="main">Bigram policy</text></g>
+    <g class="violet"><rect class="node" x="29.5" y="152" width="240" height="76" rx="14"/><circle class="well" cx="60.5" cy="190" r="20"/><use xlink:href="#i-scale" transform="translate(47.3,176.8) scale(.55)"/><text x="170.5" y="184.5" class="main">Relative judge</text><text x="170.5" y="207.5" class="sub">ranks within group</text></g>
+    <g class="green"><rect class="node" x="0" y="312" width="307" height="76" rx="14"/><circle class="well" cx="31" cy="350" r="20"/><use xlink:href="#i-scale" transform="translate(17.8,336.8) scale(.55)"/><text x="174.5" y="344.5" class="main">Group-relative advantages</text><text x="174.5" y="367.5" class="sub">z-score, no critic</text></g>
+    <g class="violet"><rect class="node" x="114" y="435" width="275" height="68" rx="14"/><circle class="well" cx="145" cy="469" r="20"/><use xlink:href="#i-shield" transform="translate(131.8,455.8) scale(.55)"/><text x="272.5" y="475" class="main">Policy-gradient update</text></g>
+    <g class="gray"><rect class="pill" x="149.5" y="95" width="176" height="30" rx="10"/><text x="237.5" y="115.6" class="badge">G attempts per step</text></g>
+    <g class="gray"><rect class="pill" x="155.5" y="255" width="170" height="30" rx="10"/><text x="240.5" y="275.6" class="badge">rank rewards in 0..1</text></g>
+  </g>
+</svg>
